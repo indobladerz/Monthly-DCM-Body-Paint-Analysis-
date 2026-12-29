@@ -24,9 +24,10 @@ sales report and should not carry it.
 - Statements come from Google Drive, shared with vwilliam@dutacendana.com:
   `Laporan Keuangan PT DCM Body Paint / Laporan Keuangan DCM BP 2026`
   (folder id `1aIiBImkPam11fKjHbwxIGh7TtNJe4vzU`, owner accspv@dutacendana.com).
-- The latest statement already analysed and e-mailed is **October 2026** (sent 1 Dec 2026); November 2026 is in Drive, parses cleanly, and goes out on the next run
-  (`9. LAPORAN NERACA & RUGILABA PT. DCM BODYPAINT SEPTEMBER 2026.pdf`, uploaded
-  30 Oct 2026). Statements arrive in the 3rd–4th week of the following month.
+- The latest statement already analysed and e-mailed is **October 2026**
+  (`10. LAPORAN NERACA & RUGILABA PT. DCM BODYPAINT OKTOBER 2026.pdf`, sent 1 Dec 2026).
+  November 2026 is in Drive, parses cleanly, and goes out on the next run.
+  Statements arrive in the 3rd–4th week of the following month.
   File titles are not consistent from month to month (`RUGILABA` / `RUGI LABA`,
   `PT.` / `PT`), so match on the month name, the year and `BODYPAINT`.
 - Planned recipients of the emailed report: vwilliam@toyotadutacendana.com,
