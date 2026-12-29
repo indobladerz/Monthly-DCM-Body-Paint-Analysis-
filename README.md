@@ -24,9 +24,9 @@ sales report and should not carry it.
 - Statements come from Google Drive, shared with vwilliam@dutacendana.com:
   `Laporan Keuangan PT DCM Body Paint / Laporan Keuangan DCM BP 2026`
   (folder id `1aIiBImkPam11fKjHbwxIGh7TtNJe4vzU`, owner accspv@dutacendana.com).
-- The latest statement already analysed is **September 2026**
+- The latest statement already analysed and e-mailed is **October 2026** (sent 1 Dec 2026); November 2026 is in Drive, parses cleanly, and goes out on the next run
   (`9. LAPORAN NERACA & RUGILABA PT. DCM BODYPAINT SEPTEMBER 2026.pdf`, uploaded
-  30 Oct 2026). October 2026 is expected in the 2nd–3rd week of November 2026.
+  30 Oct 2026). Statements arrive in the 3rd–4th week of the following month.
   File titles are not consistent from month to month (`RUGILABA` / `RUGI LABA`,
   `PT.` / `PT`), so match on the month name, the year and `BODYPAINT`.
 - Planned recipients of the emailed report: vwilliam@toyotadutacendana.com,
@@ -50,7 +50,7 @@ sales report and should not carry it.
 | `normalize_drive_text.py` | Turns the Drive connector's text for a statement PDF into `data/raw/<yyyy-mm>.txt` |
 | `check_period.py` | Offline guard: does `data/<period>.json` exist, and is the period newer than `config/baseline.txt` |
 | `config/targets.json` | Scenario target, policy assumptions and analysis thresholds (not report data) |
-| `config/baseline.txt` | Last period already analysed (`2026-09`) |
+| `config/baseline.txt` | Last period already analysed (`2026-10`) |
 | `render_email.py` | Lays out `out/email_data.json` (written by `build_report.py`) as a compact Gmail-safe e-mail, `out/email.html`: tables and inline styles only, no charts, under 95 KB, last line is a sentinel `<!-- dcm-bp v1 YYYY-MM hash -->`; also writes `out/email_subject.txt` |
 | `routines/dcm-body-paint-monthly.prompt.txt` | The step-by-step procedure the weekly scheduled run follows (Drive check, dedupe against sent mail, parse, build, send) |
 | `render_pdf.js` | Prints the HTML to PDF with the pre-installed Playwright Chromium |
