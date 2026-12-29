@@ -26,8 +26,11 @@ STEP 1 — Find the statements in Drive (read-only)
 2. search_files with query  parentId = '19mNxYCQPqNXzwjPeuDcDpLDnjlSilwfL' and mimeType = 'application/vnd.google-apps.folder'
    ; for any folder whose title has a year later than 2026, search its PDFs the same way.
 3. Keep only PDFs whose upper-cased title contains BODYPAINT (or BODY PAINT) and does NOT contain INHOUSE or IN HOUSE.
-   Titles are inconsistent (RUGILABA / RUGI LABA, "PT." / "PT"): read the Indonesian month name (JANUARI FEBRUARI MARET APRIL MEI JUNI
-   JULI AGUSTUS SEPTEMBER OKTOBER NOVEMBER DESEMBER) and the 4-digit year from the title. Ignore any file you cannot map to one period.
+   Titles are inconsistent (RUGILABA / RUGI LABA, "PT." / "PT" / "PT. DC"): read the Indonesian month name and the 4-digit year from
+   the title. Month names come in two spellings and in abbreviations; all of these are the same month:
+   JANUARI/JAN · FEBRUARI/PEBRUARI/FEB · MARET/MAR · APRIL/APR · MEI · JUNI/JUN · JULI/JUL · AGUSTUS/AGT/AGS · SEPTEMBER/SEPT/SEP ·
+   OKTOBER/OKT · NOVEMBER/NOPEMBER/NOV/NOP · DESEMBER/DES. Inside the PDF, ACCURATE may write "Nopember" even when the title says
+   NOVEMBER; normalize_drive_text.py accepts both. Ignore any file you cannot map to one period.
 4. NEWEST = the latest period among these files.
 
 STEP 2 — Is there anything new?

@@ -17,7 +17,15 @@ It never changes a number. It refuses to write if the period is not a single mon
 import re, sys, os, json
 
 FOOTER = 'ACCURATE Accounting System Report'
-MONTHS = ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember']
+# Indonesian month names as ACCURATE and the accounting team write them. Both the standard (EYD) spelling and the
+# older spelling still in everyday use are accepted: Nopember/November, Pebruari/Februari, plus common abbreviations.
+MONTH_ALIASES = {
+    1: ('januari', 'jan'), 2: ('februari', 'pebruari', 'feb', 'peb'), 3: ('maret', 'mar', 'mrt'), 4: ('april', 'apr'),
+    5: ('mei',), 6: ('juni', 'jun'), 7: ('juli', 'jul'), 8: ('agustus', 'agt', 'ags', 'agts', 'agu'),
+    9: ('september', 'sept', 'sep'), 10: ('oktober', 'okt'), 11: ('november', 'nopember', 'nov', 'nop'), 12: ('desember', 'des'),
+}
+MONTH_NUM = {alias: n for n, aliases in MONTH_ALIASES.items() for alias in aliases}
+MONTHS = [MONTH_ALIASES[n][0] for n in range(1, 13)]   # canonical names, index 0 = January (kept for callers)
 PT = re.compile(r'^PT DUTA CENDANA MOBILINDO BODY PAINT (Neraca|Laba/Rugi) \(Multi Periode\)$')
 PERIOD = re.compile(r'^Period ([A-Za-z]+) (\d{4}) to ([A-Za-z]+) (\d{4})$')
 
@@ -56,9 +64,11 @@ def period_key(text):
         m = PERIOD.match(line)
         if m:
             a, ya, b, yb = m.group(1).lower(), m.group(2), m.group(3).lower(), m.group(4)
-            if (a, ya) != (b, yb) or a not in MONTHS:
+            if a not in MONTH_NUM or b not in MONTH_NUM:
+                raise SystemExit(f'unknown month name in period line: {line!r} (known: {sorted(MONTH_NUM)})')
+            if (MONTH_NUM[a], ya) != (MONTH_NUM[b], yb):
                 raise SystemExit(f'not a single-month statement: {line!r}')
-            return f'{ya}-{MONTHS.index(a) + 1:02d}'
+            return f'{ya}-{MONTH_NUM[a]:02d}'
     raise SystemExit('no "Period <month> <yyyy> to <month> <yyyy>" line found')
 
 def main(argv):
